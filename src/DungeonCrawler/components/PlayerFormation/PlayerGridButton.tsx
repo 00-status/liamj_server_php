@@ -6,13 +6,13 @@ import { isTargetValid } from '../../domain/character/isTargetValid';
 import type { Combatant } from '../../domain/Combatant';
 import { FormationTeam } from '../../domain/formation/types';
 import type { Ability, CombatAnimation, CombatEvent, Equipment } from '../../domain/types';
-import { BaseStatNames, CombatEventType } from '../../domain/types';
+import { CombatEventType } from '../../domain/types';
 import {
     getAnimationData,
     getEventAnimationTargetIDs,
 } from '../../domain/combatEvents/getAnimationData';
 import { DamageNumberOverlay } from '../DamageNumberOverlay';
-import { getCharacterStat } from '../../domain/character/getCharacterStat';
+import { StatusIcons } from '../StatusIcons/StatusIcons';
 
 interface Props {
     combatant: Combatant;
@@ -121,27 +121,20 @@ export const PlayerGridButton = ({
                 <div className={`${isCombatantDefeated ? `${BASE_CLASS}__stat--disabled` : ''}`}>
                     {combatant.character.name}
                 </div>
-                <div
-                    className={`${isCombatantDefeated ? `${BASE_CLASS}__stat--disabled` : `${BASE_CLASS}__stat--health-points`}`}
-                >
-                    {combatant.character.currentHP}/
-                    {getCharacterStat(
-                        combatant.character,
-                        characterItems,
-                        BaseStatNames.healthPoints,
-                    )}
-                </div>
-                <div
-                    className={`${isCombatantDefeated ? `${BASE_CLASS}__stat--disabled` : `${BASE_CLASS}__stat--magic-points`}`}
-                >
-                    {combatant.character.currentMP}/
-                    {getCharacterStat(
-                        combatant.character,
-                        characterItems,
-                        BaseStatNames.magicPoints,
-                    )}
+                <div className={`${BASE_CLASS}__point-container`}>
+                    <div
+                        className={`${isCombatantDefeated ? `${BASE_CLASS}__stat--disabled` : `${BASE_CLASS}__stat--health-points`}`}
+                    >
+                        {combatant.character.currentHP}
+                    </div>
+                    <div
+                        className={`${isCombatantDefeated ? `${BASE_CLASS}__stat--disabled` : `${BASE_CLASS}__stat--magic-points`}`}
+                    >
+                        {combatant.character.currentMP}
+                    </div>
                 </div>
             </div>
+            <StatusIcons character={combatant.character} equipment={characterItems} />
         </div>
     );
 };

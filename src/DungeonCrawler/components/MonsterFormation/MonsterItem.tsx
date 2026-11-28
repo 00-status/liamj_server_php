@@ -12,6 +12,7 @@ import {
     getEventAnimationTargetIDs,
 } from '../../domain/combatEvents/getAnimationData';
 import { DamageNumberOverlay } from '../DamageNumberOverlay';
+import { StatusIcons } from '../StatusIcons/StatusIcons';
 
 type Props = {
     combatant: MonsterCombatant;
@@ -98,6 +99,7 @@ export const MonsterItem = ({
                     </div>
                 </div>
             </div>
+            <StatusIcons character={combatant.character} />
         </div>
     );
 };
