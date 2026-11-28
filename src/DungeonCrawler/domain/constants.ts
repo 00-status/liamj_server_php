@@ -610,6 +610,49 @@ const solo: RoomTemplate = {
         },
     ],
 };
+
+const bansheeBarrage: RoomTemplate = {
+    floorCountRequirement: 0,
+    slots: [
+        {
+            position: { x: 1, y: 1 },
+            threatWeight: 1,
+            acceptableRoles: [CharacterRole.TARGET_MAGE],
+            acceptableTags: ['undead'],
+        },
+        {
+            position: { x: 2, y: 1 },
+            threatWeight: 1,
+            acceptableRoles: [CharacterRole.TARGET_MAGE],
+            acceptableTags: ['undead'],
+        },
+        {
+            position: { x: 3, y: 1 },
+            threatWeight: 1,
+            acceptableRoles: [CharacterRole.TARGET_MAGE],
+            acceptableTags: ['undead'],
+        },
+        {
+            position: { x: 1, y: 3 },
+            threatWeight: 1,
+            acceptableRoles: [CharacterRole.TANK],
+            acceptableTags: ['undead'],
+        },
+        {
+            position: { x: 2, y: 3 },
+            threatWeight: 1,
+            acceptableRoles: [CharacterRole.TANK],
+            acceptableTags: ['undead'],
+        },
+        {
+            position: { x: 3, y: 3 },
+            threatWeight: 1,
+            acceptableRoles: [CharacterRole.TANK],
+            acceptableTags: ['undead'],
+        },
+    ],
+};
+
 const dameDelilah: RoomTemplate = {
     floorCountRequirement: 4,
     slots: [
@@ -634,6 +677,7 @@ const dameDelilah: RoomTemplate = {
     ],
 };
 export const roomTemplates: RoomTemplate[] = [
+    bansheeBarrage,
     plusShapeEscort,
     xShapeBalanced,
     rowShape,
