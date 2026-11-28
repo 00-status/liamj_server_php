@@ -33,7 +33,9 @@ const DungeonCrawlerPage = () => {
         combatEvents,
     } = state;
 
-    const [selectedPlayerCharacterID, setSelectedPlayerCharacterID] = useState<string | null>(null);
+    const [selectedPlayerCharacterID, setSelectedPlayerCharacterID] = useState<string | null>(
+        playerFormation.combatants[0].id || null,
+    );
     const [selectedAbility, setSelectedAbility] = useState<Ability | null>(null);
 
     const selectedPlayerCharacter = playerFormation.combatants.find(
