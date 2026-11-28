@@ -3,6 +3,7 @@ import '@testing-library/jest-dom';
 
 import { BaseStatNames, DamageScaleMethod, EquipmentSlot } from '../../domain/types';
 import type { Character, Equipment } from '../../domain/types';
+
 import { StatusIcons } from './StatusIcons';
 
 describe('StatusIcons', () => {

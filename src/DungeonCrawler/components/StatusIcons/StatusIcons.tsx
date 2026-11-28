@@ -76,7 +76,6 @@ export const StatusIcons = ({ character, equipment = [] }: Props) => {
 
     useEffect(() => {
         if (statusIndicators.length <= 3) {
-            setCycleIndex(0);
             return;
         }
 

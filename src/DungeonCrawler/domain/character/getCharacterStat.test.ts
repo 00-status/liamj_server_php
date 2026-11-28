@@ -1,5 +1,6 @@
 import { BaseStatNames, DamageScaleMethod, EquipmentSlot } from '../types';
 import type { Character, Equipment } from '../types';
+
 import { getCharacterStat } from './getCharacterStat';
 
 describe('getCharacterStat', () => {
