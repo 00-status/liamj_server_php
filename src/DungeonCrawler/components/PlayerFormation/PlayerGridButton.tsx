@@ -13,6 +13,7 @@ import {
 } from '../../domain/combatEvents/getAnimationData';
 import { DamageNumberOverlay } from '../DamageNumberOverlay';
 import { getCharacterStat } from '../../domain/character/getCharacterStat';
+import { StatusIcons } from '../StatusIcons/StatusIcons';
 
 interface Props {
     combatant: Combatant;
@@ -142,6 +143,7 @@ export const PlayerGridButton = ({
                     )}
                 </div>
             </div>
+            <StatusIcons character={combatant.character} equipment={characterItems} />
         </div>
     );
 };

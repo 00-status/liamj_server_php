@@ -1,0 +1,17 @@
+.status-icons {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    display: flex;
+    flex-direction: row;
+    gap: 2px;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.status-icons__icon {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    display: block;
+}

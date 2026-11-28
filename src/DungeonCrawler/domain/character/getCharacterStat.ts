@@ -5,6 +5,7 @@ export const getCharacterStat = (
     character: Character,
     characterEquippables: Equipment[],
     stat: BaseStatNames,
+    ignoreDynamicModifiers: boolean = false,
 ): number => {
     const equippableModifiers = characterEquippables.reduce<BaseStatModifier[]>(
         (acc, equipment) => {
@@ -14,7 +15,9 @@ export const getCharacterStat = (
         [],
     );
 
-    const modifiers: BaseStatModifier[] = [...character.modifiers, ...equippableModifiers].filter(
+    const dynamicModifiers = ignoreDynamicModifiers ? [] : character.modifiers;
+
+    const modifiers: BaseStatModifier[] = [...dynamicModifiers, ...equippableModifiers].filter(
         (modifier) => modifier.stat === stat,
     );
 
